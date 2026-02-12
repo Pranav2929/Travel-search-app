@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "Travel Search API",
+    "description": "REST API for travel search and hotel recommendations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "Search - All Hotels",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "search"]
+        }
+      }
+    },
+    {
+      "name": "Search - Paris Hotels (Price Sorted)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/search?query=Paris&sortBy=price_asc",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "search"],
+          "query": [
+            {"key": "query", "value": "Paris"},
+            {"key": "sortBy", "value": "price_asc"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search - London Hotels (Rating Sorted)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/search?query=London&sortBy=rating_desc",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "search"],
+          "query": [
+            {"key": "query", "value": "London"},
+            {"key": "sortBy", "value": "rating_desc"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter - Budget Hotels (Under $100)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/filter?maxPrice=100&minRating=4.0&sortBy=rating_desc",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "filter"],
+          "query": [
+            {"key": "maxPrice", "value": "100"},
+            {"key": "minRating", "value": "4.0"},
+            {"key": "sortBy", "value": "rating_desc"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter - Paris Hotels ($50-$200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/filter?city=Paris&minPrice=50&maxPrice=200&minRating=4.0",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "filter"],
+          "query": [
+            {"key": "city", "value": "Paris"},
+            {"key": "minPrice", "value": "50"},
+            {"key": "maxPrice", "value": "200"},
+            {"key": "minRating", "value": "4.0"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter - Premium Hotels (4.5+ Rating)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/filter?minRating=4.5&sortBy=price_desc",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "filter"],
+          "query": [
+            {"key": "minRating", "value": "4.5"},
+            {"key": "sortBy", "value": "price_desc"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Recommend - Budget Hotels",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/recommend?preference=budget",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "recommend"],
+          "query": [
+            {"key": "preference", "value": "budget"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Recommend - Luxury Hotels",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/recommend?preference=luxury",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "recommend"],
+          "query": [
+            {"key": "preference", "value": "luxury"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Recommend - Budget in Paris",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/recommend?preference=budget&city=Paris",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "recommend"],
+          "query": [
+            {"key": "preference", "value": "budget"},
+            {"key": "city", "value": "Paris"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Recommend - Hotels with Pool & Spa",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/recommend?preference=amenities&amenities=Pool,Spa",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "recommend"],
+          "query": [
+            {"key": "preference", "value": "amenities"},
+            {"key": "amenities", "value": "Pool,Spa"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Recommend - Hotels with WiFi & Restaurant",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/recommend?preference=amenities&amenities=WiFi,Restaurant&city=Tokyo",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "recommend"],
+          "query": [
+            {"key": "preference", "value": "amenities"},
+            {"key": "amenities", "value": "WiFi,Restaurant"},
+            {"key": "city", "value": "Tokyo"}
+          ]
+        }
+      }
+    }
+  ]
+}
